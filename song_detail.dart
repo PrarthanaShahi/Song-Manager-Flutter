@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'song.dart';
 
-class SongDetailScreen extends StatelessWidget {
+class SongDetailScreen extends StatefulWidget {
   final Song song;
 
   const SongDetailScreen({super.key, required this.song});
 
+  @override
+  State<SongDetailScreen> createState() => _SongDetailScreenState();
+}
+
+class _SongDetailScreenState extends State<SongDetailScreen> {
+  double _sliderValue = 0.4;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,12 +43,12 @@ class SongDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              song.title,
+              widget.song.title,
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 8),
             Text(
-              song.artist,
+              widget.song.artist,
               style: TextStyle(fontSize: 18, color: Colors.grey[400]),
             ),
             const SizedBox(height: 40),
@@ -55,8 +61,12 @@ class SongDetailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Slider(
-              value: 0.4,
-              onChanged: (value) {},
+              value: _sliderValue,
+              onChanged: (value) {
+                setState(() {
+                  _sliderValue = value;
+                });
+              },
               activeColor: Colors.white,
               inactiveColor: Colors.grey[700],
             ),
